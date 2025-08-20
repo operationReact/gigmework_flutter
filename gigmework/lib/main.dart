@@ -8,6 +8,7 @@ import 'screens/profile_client.dart';
 import 'screens/profile_freelancer.dart';
 import 'screens/register_freelancer.dart';
 import 'screens/register_client.dart';
+import 'screens/freelancer_home.dart';
 import 'widgets/background_video_single.dart';
 
 void main() {
@@ -91,6 +92,7 @@ class MyApp extends StatelessWidget {
         ProfileFreelancerPage.routeName: (_) => const ProfileFreelancerPage(),
         RegisterFreelancerPage.routeName: (_) => const RegisterFreelancerPage(),
         RegisterClientPage.routeName: (_) => const RegisterClientPage(),
+        FreelancerHomePage.routeName: (_) => const FreelancerHomePage(),
       },
       home: const LandingPage(),
     );
