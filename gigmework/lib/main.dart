@@ -8,7 +8,7 @@ import 'screens/profile_client.dart';
 import 'screens/profile_freelancer.dart';
 import 'screens/register_freelancer.dart';
 import 'screens/register_client.dart';
-import 'widgets/background_video_carousel.dart';
+import 'widgets/background_video_single.dart';
 
 void main() {
   runApp(const MyApp());
@@ -110,14 +110,9 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
   late final Animation<double> _fadeIn;
   late final Animation<Offset> _slideIn;
 
-  // Placeholder people videos (replace with your own links as needed)
-  static const List<String> _videoSources = [
-    // Public sample (live-action short with people):
-    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-    // Two short stock clips (fallback/demo):
-    'https://samplelib.com/lib/preview/mp4/sample-20s.mp4',
-    'https://samplelib.com/lib/preview/mp4/sample-15s.mp4',
-  ];
+  // Single background video (replace with your own link)
+  static const String _videoSource =
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4';
 
   @override
   void initState() {
@@ -153,10 +148,9 @@ class _LandingPageState extends State<LandingPage> with TickerProviderStateMixin
           return Stack(
             fit: StackFit.expand,
             children: [
-              // Cinematic background video layer
-              const BackgroundVideoCarousel(
-                sources: _videoSources,
-                switchEvery: Duration(seconds: 10),
+              // Single cinematic video background
+              const BackgroundVideoSingle(
+                source: _videoSource,
                 darken: 0.35,
               ),
               // Rotating gradient base (subtle to tint the videos)
